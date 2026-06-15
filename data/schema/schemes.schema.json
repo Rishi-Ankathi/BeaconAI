@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BeaconAI Schemes Dataset Schema",
+  "description": "JSON Schema for the schemes.json dataset used by BeaconAI.",
+  "type": "object",
+  "required": ["version", "last_updated", "schemes"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Dataset version string, e.g. '1.0.0'"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO 8601 date of last dataset update"
+    },
+    "schemes": {
+      "type": "array",
+      "description": "Array of welfare / government scheme objects",
+      "items": {
+        "$ref": "#/definitions/Scheme"
+      }
+    }
+  },
+  "definitions": {
+    "EligibilityCriteria": {
+      "type": "object",
+      "description": "Structured eligibility requirements for a scheme",
+      "properties": {
+        "min_age": { "type": ["integer", "null"], "minimum": 0 },
+        "max_age": { "type": ["integer", "null"], "minimum": 0 },
+        "gender": {
+          "type": ["string", "null"],
+          "enum": ["all", "male", "female", "other", null]
+        },
+        "income_limit_annual": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Max annual household income in INR"
+        },
+        "caste_categories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["General", "OBC", "SC", "ST", "EWS", "Minority"]
+          },
+          "default": []
+        },
+        "occupation": { "type": ["string", "null"] },
+        "additional": {
+          "type": ["string", "null"],
+          "description": "Free-text additional eligibility notes"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Scheme": {
+      "type": "object",
+      "required": ["id", "name", "category", "description"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "URL-safe unique identifier slug"
+        },
+        "name": { "type": "string" },
+        "ministry": { "type": ["string", "null"] },
+        "category": {
+          "type": "string",
+          "enum": [
+            "education",
+            "health",
+            "agriculture",
+            "housing",
+            "employment",
+            "women-welfare",
+            "child-welfare",
+            "senior-citizens",
+            "disability",
+            "financial-inclusion",
+            "other"
+          ]
+        },
+        "state": {
+          "type": ["string", "null"],
+          "description": "State/UT code or null for central/national schemes"
+        },
+        "description": { "type": "string" },
+        "benefits": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "eligibility": { "$ref": "#/definitions/EligibilityCriteria" },
+        "application_url": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "is_active": { "type": "boolean", "default": true }
+      },
+      "additionalProperties": false
+    }
+  }
+}

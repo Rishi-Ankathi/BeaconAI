@@ -1,0 +1,1 @@
+# BeaconAI Endpoints Package

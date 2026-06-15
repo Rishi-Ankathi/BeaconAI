@@ -1,0 +1,356 @@
+{
+  "version": "1.1.0",
+  "last_updated": "2026-06-15",
+  "schemes": [
+    {
+      "id": "pm-kisan",
+      "name": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+      "ministry": "Ministry of Agriculture & Farmers Welfare",
+      "category": "agriculture",
+      "state": null,
+      "description": "Direct income support of ₹6,000 per year to small and marginal farmer families across India.",
+      "benefits": [
+        "₹6,000 per year paid in three equal instalments of ₹2,000",
+        "Transferred directly to the bank account of the farmer"
+      ],
+      "required_documents": [
+        "Aadhaar Card",
+        "Land ownership documents (Khasra/Khatauni)",
+        "Bank account details (linked to Aadhaar)",
+        "Mobile number"
+      ],
+      "eligibility": {
+        "min_age": 18,
+        "max_age": null,
+        "gender": "all",
+        "income_limit_annual": null,
+        "caste_categories": [],
+        "occupation": "farmer",
+        "additional": "Must own cultivable land. Excludes institutional land holders."
+      },
+      "application_url": "https://pmkisan.gov.in",
+      "tags": ["farmer", "agriculture", "income-support", "direct-benefit-transfer"],
+      "is_active": true
+    },
+    {
+      "id": "ayushman-bharat",
+      "name": "Ayushman Bharat — Pradhan Mantri Jan Arogya Yojana",
+      "ministry": "Ministry of Health & Family Welfare",
+      "category": "health",
+      "state": null,
+      "description": "Health cover of ₹5 lakh per family per year for secondary and tertiary care hospitalisation.",
+      "benefits": [
+        "Cashless hospitalisation up to ₹5,00,000 per year",
+        "Covers pre- and post-hospitalisation expenses",
+        "Portable across empanelled hospitals nationwide"
+      ],
+      "required_documents": [
+        "Aadhaar Card",
+        "Ration Card (White/BPL)",
+        "SECC 2011 database enrollment proof",
+        "Family photograph"
+      ],
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "gender": "all",
+        "income_limit_annual": 500000,
+        "caste_categories": ["SC", "ST", "OBC"],
+        "occupation": null,
+        "additional": "Eligibility based on SECC 2011 database. BPL families prioritised."
+      },
+      "application_url": "https://pmjay.gov.in",
+      "tags": ["health", "insurance", "hospitalisation", "bpl"],
+      "is_active": true
+    },
+    {
+      "id": "pm-awas-yojana-urban",
+      "name": "Pradhan Mantri Awas Yojana — Urban (PMAY-U)",
+      "ministry": "Ministry of Housing & Urban Affairs",
+      "category": "housing",
+      "state": null,
+      "description": "Affordable housing scheme providing interest subsidy and financial assistance to urban households.",
+      "benefits": [
+        "Interest subsidy of 3–6.5% on home loans",
+        "Central assistance up to ₹1.5 lakh for construction",
+        "Beneficiary-led construction support"
+      ],
+      "required_documents": [
+        "Aadhaar Card",
+        "Income certificate (from competent authority)",
+        "Proof of residence",
+        "Bank account details",
+        "Self-declaration of no pucca house ownership"
+      ],
+      "eligibility": {
+        "min_age": 18,
+        "max_age": null,
+        "gender": "all",
+        "income_limit_annual": 1800000,
+        "caste_categories": ["SC", "ST", "OBC", "EWS", "Minority"],
+        "occupation": null,
+        "additional": "Applicant must not own a pucca house. Female ownership preferred."
+      },
+      "application_url": "https://pmaymis.gov.in",
+      "tags": ["housing", "home-loan", "urban", "interest-subsidy"],
+      "is_active": true
+    },
+    {
+      "id": "national-scholarship-portal",
+      "name": "National Scholarship Portal (NSP) — Central Sector Scheme",
+      "ministry": "Ministry of Education",
+      "category": "education",
+      "state": null,
+      "description": "Merit-cum-means scholarships for students from economically weaker sections pursuing post-secondary education.",
+      "benefits": [
+        "Scholarship up to ₹12,000 per year for course fees",
+        "Maintenance allowance for hostellers",
+        "Direct transfer to student bank account"
+      ],
+      "required_documents": [
+        "Aadhaar Card",
+        "Income certificate of parents/guardians",
+        "Previous year marksheet (minimum 50%)",
+        "Current year admission/enrolment proof",
+        "Bank account details (student's own account)",
+        "Caste certificate (if applicable)"
+      ],
+      "eligibility": {
+        "min_age": 17,
+        "max_age": 25,
+        "gender": "all",
+        "income_limit_annual": 800000,
+        "caste_categories": [],
+        "occupation": "student",
+        "additional": "Must have scored at least 50% in previous qualifying exam."
+      },
+      "application_url": "https://scholarships.gov.in",
+      "tags": ["education", "scholarship", "student", "merit", "financial-aid"],
+      "is_active": true
+    },
+    {
+      "id": "post-matric-scholarship-sc",
+      "name": "Post-Matric Scholarship for SC Students",
+      "ministry": "Ministry of Social Justice & Empowerment",
+      "category": "education",
+      "state": null,
+      "description": "Scholarships to SC students pursuing post-matriculation or post-secondary courses to enable them to complete their education.",
+      "benefits": [
+        "Maintenance allowance from ₹230 to ₹1,200 per month",
+        "Reader allowance for blind students",
+        "Full reimbursement of tuition and non-refundable fees"
+      ],
+      "required_documents": [
+        "Aadhaar Card",
+        "SC caste certificate",
+        "Income certificate (annual income ≤ ₹2.5 lakh)",
+        "Previous year marksheet",
+        "Admission proof in recognised institution",
+        "Bank account details"
+      ],
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "gender": "all",
+        "income_limit_annual": 250000,
+        "caste_categories": ["SC"],
+        "occupation": "student",
+        "additional": "Must be studying in a recognised post-matric institution."
+      },
+      "application_url": "https://scholarships.gov.in",
+      "tags": ["education", "scholarship", "SC", "dalit", "post-matric"],
+      "is_active": true
+    },
+    {
+      "id": "post-matric-scholarship-obc",
+      "name": "Post-Matric Scholarship for OBC Students",
+      "ministry": "Ministry of Social Justice & Empowerment",
+      "category": "education",
+      "state": null,
+      "description": "Financial assistance to OBC students pursuing post-matric studies.",
+      "benefits": [
+        "Scholarship covering tuition fees and maintenance allowance",
+        "Hostel charges reimbursed up to actual"
+      ],
+      "required_documents": [
+        "Aadhaar Card",
+        "OBC caste certificate (non-creamy layer)",
+        "Income certificate (annual income ≤ ₹1 lakh)",
+        "Previous year marksheet",
+        "Institution enrolment proof",
+        "Bank account details"
+      ],
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "gender": "all",
+        "income_limit_annual": 100000,
+        "caste_categories": ["OBC"],
+        "occupation": "student",
+        "additional": "Annual income of parents/guardians should not exceed ₹1 lakh."
+      },
+      "application_url": "https://scholarships.gov.in",
+      "tags": ["education", "scholarship", "OBC", "post-matric"],
+      "is_active": true
+    },
+    {
+      "id": "pm-mudra-yojana",
+      "name": "Pradhan Mantri MUDRA Yojana (PMMY)",
+      "ministry": "Ministry of Finance",
+      "category": "employment",
+      "state": null,
+      "description": "Collateral-free micro loans to non-corporate, non-farm small and micro enterprises.",
+      "benefits": [
+        "Shishu: loans up to ₹50,000",
+        "Kishore: loans from ₹50,001 to ₹5 lakh",
+        "Tarun: loans from ₹5 lakh to ₹10 lakh",
+        "No collateral required"
+      ],
+      "required_documents": [
+        "Aadhaar Card and PAN Card",
+        "Proof of business address",
+        "Business plan or project report",
+        "Bank account statements (6 months)",
+        "Passport-size photographs",
+        "Quotation for equipment (if applicable)"
+      ],
+      "eligibility": {
+        "min_age": 18,
+        "max_age": null,
+        "gender": "all",
+        "income_limit_annual": null,
+        "caste_categories": [],
+        "occupation": "self-employed",
+        "additional": "For non-farm micro and small enterprises. Must have a viable business plan."
+      },
+      "application_url": "https://mudra.org.in",
+      "tags": ["loan", "business", "micro-enterprise", "self-employed", "MSME"],
+      "is_active": true
+    },
+    {
+      "id": "beti-bachao-beti-padhao",
+      "name": "Beti Bachao Beti Padhao (BBBP)",
+      "ministry": "Ministry of Women & Child Development",
+      "category": "women-welfare",
+      "state": null,
+      "description": "Scheme to prevent gender-biased sex-selective elimination and ensure education and participation of the girl child.",
+      "benefits": [
+        "Sukanya Samriddhi Account with competitive interest rate",
+        "Conditional cash transfers upon school enrolment",
+        "Free education for girl children"
+      ],
+      "required_documents": [
+        "Girl child's birth certificate",
+        "Parent/guardian's Aadhaar Card",
+        "Proof of residence",
+        "Passport-size photograph of girl child and parent"
+      ],
+      "eligibility": {
+        "min_age": 0,
+        "max_age": 10,
+        "gender": "female",
+        "income_limit_annual": null,
+        "caste_categories": [],
+        "occupation": null,
+        "additional": "For girl children up to 10 years of age. Account opened by parent/guardian."
+      },
+      "application_url": "https://wcd.nic.in/bbbp-schemes",
+      "tags": ["girl-child", "education", "women", "savings", "sukanya-samriddhi"],
+      "is_active": true
+    },
+    {
+      "id": "mahatma-gandhi-nrega",
+      "name": "Mahatma Gandhi NREGA (MGNREGS)",
+      "ministry": "Ministry of Rural Development",
+      "category": "employment",
+      "state": null,
+      "description": "Guarantees 100 days of wage employment per year to rural households whose adult members volunteer to do unskilled manual work.",
+      "benefits": [
+        "100 days of guaranteed wage employment per household per year",
+        "Wages paid at statutory minimum wage rate",
+        "Work within 5 km of residence"
+      ],
+      "required_documents": [
+        "Aadhaar Card",
+        "Job Card (issued by Gram Panchayat)",
+        "Bank account details",
+        "Proof of rural residence"
+      ],
+      "eligibility": {
+        "min_age": 18,
+        "max_age": null,
+        "gender": "all",
+        "income_limit_annual": null,
+        "caste_categories": [],
+        "occupation": "daily-wage",
+        "additional": "Household must be a rural resident. Job card required."
+      },
+      "application_url": "https://nrega.nic.in",
+      "tags": ["employment", "rural", "wage", "daily-wage", "labour", "job-guarantee"],
+      "is_active": true
+    },
+    {
+      "id": "ap-ys-jagananna-ammavodi",
+      "name": "YSR Jagananna Ammavodi",
+      "ministry": "Government of Andhra Pradesh — School Education",
+      "category": "education",
+      "state": "Andhra Pradesh",
+      "description": "Andhra Pradesh state scheme providing financial assistance to mothers who send their children to school regularly.",
+      "benefits": [
+        "₹15,000 per year directly to the mother's bank account",
+        "Covers children from Class 1 to Intermediate (Class 12)"
+      ],
+      "required_documents": [
+        "Mother's Aadhaar Card",
+        "Child's school enrolment certificate",
+        "BPL ration card",
+        "Bank account details (mother's)",
+        "Proof of Andhra Pradesh domicile"
+      ],
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "gender": "female",
+        "income_limit_annual": null,
+        "caste_categories": [],
+        "occupation": null,
+        "additional": "Mother must be a BPL family member. Child must attend a government or aided school."
+      },
+      "application_url": "https://ammavodi.ap.gov.in",
+      "tags": ["education", "mother", "andhra-pradesh", "school", "financial-aid"],
+      "is_active": true
+    },
+    {
+      "id": "ap-dr-ys-rajasekhara-reddy-aarogyasri",
+      "name": "Dr. YSR Aarogyasri Health Care Trust",
+      "ministry": "Government of Andhra Pradesh — Health",
+      "category": "health",
+      "state": "Andhra Pradesh",
+      "description": "Andhra Pradesh state health scheme providing cashless treatment to BPL families for serious ailments.",
+      "benefits": [
+        "Cashless treatment up to ₹5 lakh per year",
+        "Coverage for over 2,500 medical procedures",
+        "Network of 600+ empanelled hospitals"
+      ],
+      "required_documents": [
+        "Aadhaar Card",
+        "White ration card (BPL proof)",
+        "Aarogyasri Health Card",
+        "Proof of Andhra Pradesh domicile",
+        "Caste certificate (if applicable)"
+      ],
+      "eligibility": {
+        "min_age": null,
+        "max_age": null,
+        "gender": "all",
+        "income_limit_annual": 500000,
+        "caste_categories": ["SC", "ST", "OBC"],
+        "occupation": null,
+        "additional": "Families with white ration card. Priority to BPL households."
+      },
+      "application_url": "https://aarogyasri.ap.gov.in",
+      "tags": ["health", "andhra-pradesh", "bpl", "cashless", "hospital"],
+      "is_active": true
+    }
+  ]
+}
