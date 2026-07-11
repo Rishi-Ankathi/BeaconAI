@@ -1,6 +1,6 @@
 """
 /api/v1/profile
-POST /extract-profile  — extract structured profile from free text via OpenAI
+POST /extract-profile  — extract structured profile from free text via Gemini
 """
 
 from fastapi import APIRouter, HTTPException
@@ -16,16 +16,16 @@ router = APIRouter()
     response_model=ExtractProfileResponse,
     summary="Extract user profile from free-text message",
 )
-async def extract_profile(request: ExtractProfileRequest) -> ExtractProfileResponse:
+def extract_profile(request: ExtractProfileRequest) -> ExtractProfileResponse:
     """
     Send a free-text description (e.g. *"I am a 20 year old student from Andhra Pradesh
     with family income below 8 lakh"*) and receive a structured `UserProfile` back.
 
-    OpenAI is used to extract: age, occupation, state, income, gender, caste_category.
+    Gemini is used to extract: age, occupation, state, income, gender, caste_category.
     """
     try:
         svc = get_profile_service()
-        profile = await svc.extract(request.message)
+        profile = svc.extract(request.message)
         return ExtractProfileResponse(profile=profile)
     except Exception as exc:
         raise HTTPException(

@@ -15,7 +15,7 @@ BeaconAI/
 │   │   ├── main.py            # FastAPI app entry point
 │   │   ├── core/
 │   │   │   ├── config.py      # Pydantic-settings (reads .env)
-│   │   │   └── openai_client.py
+│   │   │   └── gemini_client.py
 │   │   ├── api/
 │   │   │   └── v1/
 │   │   │       ├── router.py  # Root v1 router
@@ -64,14 +64,14 @@ BeaconAI/
 | Python | 3.11+ |
 | Node.js | 18+ |
 | npm | 9+ |
-| OpenAI API Key | — |
+| Gemini API Key | — |
 
 ---
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-org/BeaconAI.git
+git clone https://github.com/Rishi-Ankathi/BeaconAI.git
 cd BeaconAI
 ```
 
@@ -95,7 +95,7 @@ pip install -r requirements.txt
 
 # Configure environment variables
 cp .env.example .env
-# Edit .env and set OPENAI_API_KEY and any other values
+# Edit .env and set GEMINI_API_KEY and any other values
 
 # Start the dev server
 uvicorn app.main:app --reload --port 8000
@@ -144,10 +144,10 @@ To add more schemes, append objects to the `schemes` array matching the schema.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `OPENAI_API_KEY` | — | **Required.** Your OpenAI API key |
-| `OPENAI_MODEL` | `gpt-4o` | Model to use for chat |
-| `OPENAI_TEMPERATURE` | `0.7` | Response randomness |
-| `OPENAI_MAX_TOKENS` | `2048` | Max response tokens |
+| `GEMINI_API_KEY` | — | **Required.** Your Gemini API key |
+| `GEMINI_MODEL` | `gemini-2.5-flash` | Model to use for chat |
+| `GEMINI_TEMPERATURE` | `0.7` | Response randomness |
+| `GEMINI_MAX_TOKENS` | `2048` | Max response tokens |
 | `ALLOWED_ORIGINS` | `["http://localhost:3000"]` | CORS allow-list |
 | `ENV` | `development` | `development` or `production` |
 | `DATA_DIR` | `../data` | Path to the data directory |
@@ -178,7 +178,7 @@ To add more schemes, append objects to the `schemes` array matching the schema.
 |-------|-----------|
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS |
 | Backend | FastAPI, Python 3.11+, Uvicorn |
-| AI | OpenAI API (GPT-4o) |
+| AI | Gemini API |
 | Data | JSON dataset with JSON Schema validation |
 
 ---

@@ -30,12 +30,12 @@ class SchemesService:
 
     def _resolve_data_path(self) -> Path:
         """
-        Resolve the path to schemes.json relative to this file's location
-        so it works regardless of the working directory uvicorn is started from.
+        Resolve the path to schemes.json safely.
+        If DATA_DIR is relative, resolve it relative to the backend/ directory.
         """
-        # backend/app/services/ → backend/ → data/
-        base = Path(__file__).resolve().parent.parent.parent.parent
-        return base / settings.DATA_DIR.lstrip("../") / settings.SCHEMES_FILE
+        # backend/app/services/schemes_service.py -> backend/
+        backend_dir = Path(__file__).resolve().parent.parent.parent
+        return (backend_dir / settings.DATA_DIR / settings.SCHEMES_FILE).resolve()
 
     def _load(self) -> None:
         """Parse schemes.json into validated Scheme objects."""

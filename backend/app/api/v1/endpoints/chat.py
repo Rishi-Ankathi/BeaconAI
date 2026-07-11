@@ -1,6 +1,6 @@
 """
 /api/v1/chat — AI chat / Q&A endpoints.
-Business logic (prompt building, OpenAI calls) will live in app/services/chat_service.py.
+Business logic (prompt building, Gemini calls) will live in app/services/chat_service.py.
 """
 
 from fastapi import APIRouter

@@ -1,6 +1,6 @@
 """
 ProfileService
-Uses OpenAI structured outputs to extract a UserProfile from free text.
+Uses Gemini structured outputs to extract a UserProfile from free text.
 """
 
 from __future__ import annotations
@@ -9,10 +9,11 @@ import json
 import logging
 from typing import Optional
 
-from openai import AsyncOpenAI
+from google import genai
+from google.genai import types
 
 from app.core.config import settings
-from app.core.openai_client import get_openai_client
+from app.core.gemini_client import get_gemini_client
 from app.models.profile import UserProfile
 
 logger = logging.getLogger(__name__)
@@ -48,37 +49,39 @@ Example output:
 
 
 class ProfileService:
-    """Extracts a structured UserProfile from a free-text message via OpenAI."""
+    """Extracts a structured UserProfile from a free-text message via Gemini."""
 
-    def __init__(self, client: Optional[AsyncOpenAI] = None) -> None:
-        self._client = client or get_openai_client()
+    def __init__(self, client: Optional[genai.Client] = None) -> None:
+        self._client = client or get_gemini_client()
 
-    async def extract(self, message: str) -> UserProfile:
+    def extract(self, message: str) -> UserProfile:
         """
-        Call OpenAI to extract profile fields from a natural-language message.
+        Call Gemini to extract profile fields from a natural-language message.
         Falls back to an empty UserProfile on parse errors.
         """
         try:
-            response = await self._client.chat.completions.create(
-                model=settings.OPENAI_MODEL,
-                temperature=0,           # deterministic extraction
-                max_tokens=256,
-                response_format={"type": "json_object"},
-                messages=[
-                    {"role": "system", "content": _SYSTEM_PROMPT},
-                    {"role": "user", "content": message},
+            response = self._client.models.generate_content(
+                model=settings.GEMINI_MODEL,
+                contents=[
+                    types.Content(role="user", parts=[types.Part.from_text(text=message)])
                 ],
+                config=types.GenerateContentConfig(
+                    system_instruction=_SYSTEM_PROMPT,
+                    temperature=0,           # deterministic extraction
+                    max_output_tokens=256,
+                    response_mime_type="application/json",
+                )
             )
-            raw_json = response.choices[0].message.content or "{}"
+            raw_json = response.text or "{}"
             data = json.loads(raw_json)
             return UserProfile(**data)
 
         except json.JSONDecodeError as exc:
-            logger.warning("Failed to parse OpenAI JSON response: %s", exc)
+            logger.warning("Failed to parse Gemini JSON response: %s", exc)
             return UserProfile()
 
         except Exception as exc:
-            logger.error("OpenAI extraction error: %s", exc, exc_info=True)
+            logger.error("Gemini extraction error: %s", exc, exc_info=True)
             raise
 
 

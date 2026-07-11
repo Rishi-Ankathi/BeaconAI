@@ -31,11 +31,11 @@ class Settings(BaseSettings):
     # Comma-separated list is fine in .env; pydantic parses it.
     ALLOWED_ORIGINS: List[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
 
-    # ----- OpenAI -----
-    OPENAI_API_KEY: str = ""
-    OPENAI_MODEL: str = "gpt-4o"
-    OPENAI_MAX_TOKENS: int = 2048
-    OPENAI_TEMPERATURE: float = 0.7
+    # ----- Gemini -----
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-2.5-flash"
+    GEMINI_MAX_TOKENS: int = 2048
+    GEMINI_TEMPERATURE: float = 0.7
 
     # ----- Data -----
     DATA_DIR: str = "../data"
